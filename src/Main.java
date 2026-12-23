@@ -1,3 +1,4 @@
+import java.util.Locale;
 import java.util.Scanner;
 
 /**
@@ -14,25 +15,65 @@ public class Main {
         System.out.println("0 : Quitter");
     }
 
+    /** Redemande un entier tant que la saisie n'en est pas un. */
+    public static int lireEntier(Scanner sc, String message) {
+        System.out.print(message);
+        while (!sc.hasNextInt()) {
+            sc.nextLine();
+            System.out.println("Il faut un nombre entier.");
+            System.out.print(message);
+        }
+        int nombre = sc.nextInt();
+        sc.nextLine(); // vide la fin de la ligne
+        return nombre;
+    }
+
+    /** Redemande un nombre tant qu'il n'est pas compris entre min et max. */
+    public static double lireNombre(Scanner sc, String message, double min, double max) {
+        double nombre = 0;
+        boolean correct = false;
+        while (!correct) {
+            System.out.print(message);
+            if (sc.hasNextDouble()) {
+                nombre = sc.nextDouble();
+                correct = nombre >= min && nombre <= max;
+            }
+            sc.nextLine();
+            if (!correct) {
+                System.out.println("Il faut un nombre entre " + min + " et " + max
+                        + " (avec une virgule, ex : 12,5).");
+            }
+        }
+        return nombre;
+    }
+
+    /** Redemande un texte tant qu'il est vide. */
+    public static String lireTexte(Scanner sc, String message) {
+        System.out.print(message);
+        String texte = sc.nextLine().trim();
+        while (texte.isEmpty()) {
+            System.out.println("Il faut écrire quelque chose.");
+            System.out.print(message);
+            texte = sc.nextLine().trim();
+        }
+        return texte;
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        sc.useLocale(Locale.FRANCE); // nombres à virgule, quel que soit le PC
         GestionnaireNotes gestionnaire = new GestionnaireNotes();
         int choix;
 
         do {
             afficherMenu();
-            System.out.print("Ton choix : ");
-            choix = sc.nextInt();
-            sc.nextLine();
+            choix = lireEntier(sc, "Ton choix : ");
 
             switch (choix) {
                 case 1:
-                    System.out.print("Matière : ");
-                    String matiere = sc.nextLine();
-                    System.out.print("Note sur 20 : ");
-                    double valeur = sc.nextDouble();
-                    System.out.print("Coefficient : ");
-                    double coefficient = sc.nextDouble();
+                    String matiere = lireTexte(sc, "Matière : ");
+                    double valeur = lireNombre(sc, "Note sur 20 : ", 0, 20);
+                    double coefficient = lireNombre(sc, "Coefficient : ", 0.5, 10);
                     gestionnaire.ajouter(new Note(matiere, valeur, coefficient));
                     break;
                 case 2:
