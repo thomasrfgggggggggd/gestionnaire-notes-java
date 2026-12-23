@@ -15,6 +15,18 @@ public class GestionnaireNotes {
         notes.add(note);
     }
 
+    /**
+     * Supprime une note à partir de son numéro affiché (1, 2, 3...).
+     * Renvoie false si le numéro n'existe pas.
+     */
+    public boolean supprimer(int numero) {
+        if (numero < 1 || numero > notes.size()) {
+            return false;
+        }
+        notes.remove(numero - 1);
+        return true;
+    }
+
     public int getNombreNotes() {
         return notes.size();
     }
@@ -40,5 +52,33 @@ public class GestionnaireNotes {
             return 0;
         }
         return somme / sommeCoef;
+    }
+
+    /** Moyenne pondérée d'une seule matière. */
+    public double calculerMoyenneMatiere(String matiere) {
+        GestionnaireNotes notesMatiere = new GestionnaireNotes();
+        for (Note n : notes) {
+            if (n.getMatiere().equalsIgnoreCase(matiere)) {
+                notesMatiere.ajouter(n);
+            }
+        }
+        return notesMatiere.calculerMoyenne();
+    }
+
+    /** Liste des matières, chacune une seule fois. */
+    public ArrayList<String> getMatieres() {
+        ArrayList<String> matieres = new ArrayList<>();
+        for (Note n : notes) {
+            boolean dejaVue = false;
+            for (String m : matieres) {
+                if (m.equalsIgnoreCase(n.getMatiere())) {
+                    dejaVue = true;
+                }
+            }
+            if (!dejaVue) {
+                matieres.add(n.getMatiere());
+            }
+        }
+        return matieres;
     }
 }

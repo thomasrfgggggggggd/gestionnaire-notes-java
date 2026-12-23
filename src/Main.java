@@ -12,6 +12,8 @@ public class Main {
         System.out.println("1 : Ajouter une note");
         System.out.println("2 : Afficher les notes");
         System.out.println("3 : Moyenne générale");
+        System.out.println("4 : Moyenne par matière");
+        System.out.println("5 : Supprimer une note");
         System.out.println("0 : Quitter");
     }
 
@@ -77,10 +79,42 @@ public class Main {
                     gestionnaire.ajouter(new Note(matiere, valeur, coefficient));
                     break;
                 case 2:
-                    gestionnaire.afficher();
+                    if (gestionnaire.getNombreNotes() == 0) {
+                        System.out.println("Aucune note pour l'instant.");
+                    } else {
+                        gestionnaire.afficher();
+                    }
                     break;
                 case 3:
-                    System.out.println("Moyenne générale : " + gestionnaire.calculerMoyenne());
+                    if (gestionnaire.getNombreNotes() == 0) {
+                        System.out.println("Aucune note pour l'instant.");
+                    } else {
+                        System.out.printf(Locale.FRANCE, "Moyenne générale : %.2f/20%n",
+                                gestionnaire.calculerMoyenne());
+                    }
+                    break;
+                case 4:
+                    if (gestionnaire.getNombreNotes() == 0) {
+                        System.out.println("Aucune note pour l'instant.");
+                    } else {
+                        for (String m : gestionnaire.getMatieres()) {
+                            System.out.printf(Locale.FRANCE, "%s : %.2f/20%n",
+                                    m, gestionnaire.calculerMoyenneMatiere(m));
+                        }
+                    }
+                    break;
+                case 5:
+                    if (gestionnaire.getNombreNotes() == 0) {
+                        System.out.println("Aucune note pour l'instant.");
+                    } else {
+                        gestionnaire.afficher();
+                        int numero = lireEntier(sc, "Numéro de la note à supprimer : ");
+                        if (gestionnaire.supprimer(numero)) {
+                            System.out.println("Note supprimée.");
+                        } else {
+                            System.out.println("Ce numéro n'existe pas.");
+                        }
+                    }
                     break;
                 case 0:
                     System.out.println("Au revoir !");
