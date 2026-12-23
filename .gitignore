@@ -1,0 +1,8 @@
+# Fichiers compilés
+bin/
+*.class
+
+# Fichiers de NetBeans
+build/
+dist/
+nbproject/private/
