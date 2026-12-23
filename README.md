@@ -63,6 +63,3 @@ Les nombres se tapent avec une virgule : `12,5` et pas `12.5`.
 - Les notes sont perdues à la fermeture : il n'y a pas de sauvegarde dans un fichier.
 - Dans l'invite de commandes Windows, les accents peuvent mal s'afficher selon les réglages.
 
-## Utilisation de l'IA
-
-Projet réalisé avec Claude (Anthropic), l'usage de l'IA étant conseillé pour ce TP.
