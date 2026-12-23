@@ -1,0 +1,32 @@
+/**
+ * Une note obtenue dans une matière, avec son coefficient.
+ */
+public class Note {
+
+    private String matiere;
+    private double valeur;
+    private double coefficient;
+
+    public Note(String matiere, double valeur, double coefficient) {
+        this.matiere = matiere;
+        this.valeur = valeur;
+        this.coefficient = coefficient;
+    }
+
+    public String getMatiere() {
+        return matiere;
+    }
+
+    public double getValeur() {
+        return valeur;
+    }
+
+    public double getCoefficient() {
+        return coefficient;
+    }
+
+    @Override
+    public String toString() {
+        return matiere + " : " + valeur + "/20 (coef " + coefficient + ")";
+    }
+}
