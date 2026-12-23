@@ -42,8 +42,9 @@ public class Main {
             }
             sc.nextLine();
             if (!correct) {
-                System.out.println("Il faut un nombre entre " + min + " et " + max
-                        + " (avec une virgule, ex : 12,5).");
+                System.out.printf(Locale.FRANCE,
+                        "Il faut un nombre entre %.1f et %.1f (avec une virgule, ex : 12,5).%n",
+                        min, max);
             }
         }
         return nombre;

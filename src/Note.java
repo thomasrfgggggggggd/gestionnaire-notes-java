@@ -1,3 +1,5 @@
+import java.util.Locale;
+
 /**
  * Une note obtenue dans une matière, avec son coefficient.
  */
@@ -27,6 +29,7 @@ public class Note {
 
     @Override
     public String toString() {
-        return matiere + " : " + valeur + "/20 (coef " + coefficient + ")";
+        return String.format(Locale.FRANCE, "%s : %.2f/20 (coef %.1f)",
+                matiere, valeur, coefficient);
     }
 }
